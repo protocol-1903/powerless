@@ -2,7 +2,7 @@ function burner(prototype)
   prototype.energy_source = {
     type = "burner",
     fuel_inventory_size = 1,
-    smoke = data.raw["mining-drill"]["burner-mining-drill"].energy_source.smoke
+    smoke = data.raw["mining-drill"]["burner-mining-drill"].energy_source.smoke,
   }
 end
 
@@ -12,10 +12,10 @@ function adjust(usage, ext_mult)
   local non_numbers = ""
   local multiplier = 12.25
   for i = 1, usage:len() do -- or maybe strlen(obj)
-    if tonumber(usage:sub(-i,-i)) ~= nil then
-      new_usage = new_usage + usage:sub(-i,-i) * 10^(i - non_numbers:len() - 1)
+    if tonumber(usage:sub(-i, -i)) ~= nil then
+      new_usage = new_usage + usage:sub(-i, -i) * 10 ^ (i - non_numbers:len() - 1)
     else
-      non_numbers = usage:sub(-i,-i) .. non_numbers
+      non_numbers = usage:sub(-i, -i) .. non_numbers
     end
   end
   return tostring(new_usage * (ext_mult or multiplier) * settings.startup["burner-multiplier"].value) .. non_numbers
@@ -35,39 +35,39 @@ for t, types in pairs(data.raw) do
       end
     end
   end
-  if t ~= "generator" and t ~= "lamp" and t ~= "electric-turret"  and t ~= "roboport" and t ~= "beacon" and t ~= "arithmetic-combinator" and t ~= "decider-combinator" and t ~= "constant-combinator" and t ~= "programmable-speaker" and t ~= "power-switch" and t ~= "item" and t ~= "recipe" and t ~= "tile" and t ~= "technology" and t ~= "fluid" and t ~= "ammo-turret" and t ~= "fusion-reactor" and not t:find("category") then
+  if t ~= "generator" and t ~= "lamp" and t ~= "electric-turret" and t ~= "roboport" and t ~= "beacon" and t ~= "arithmetic-combinator" and t ~= "decider-combinator" and t ~= "constant-combinator" and t ~= "programmable-speaker" and t ~= "power-switch" and t ~= "item" and t ~= "recipe" and t ~= "tile" and t ~= "technology" and t ~= "fluid" and t ~= "ammo-turret" and t ~= "fusion-reactor" and not t:find "category" then
     for _, prototype in pairs(types) do
-      
+
       -- fix for combinator entities
-      if string.find(t, "combinator") then prototype.energy_source = {type = "void"} end
+      if string.find(t, "combinator") then prototype.energy_source = { type = "void" } end
 
       -- fix for lamp entities
-      if t=="lamp" then prototype.energy_source = {type = "void"} end
+      if t == "lamp" then prototype.energy_source = { type = "void" } end
 
       -- fix for power switch entities
-      if t=="power-switch" then prototype.energy_source = {type = "void"} end
+      if t == "power-switch" then prototype.energy_source = { type = "void" } end
 
       --fix for speaker entities
-      if t=="programmable-speaker" then prototype.energy_source = {type = "void"} end
+      if t == "programmable-speaker" then prototype.energy_source = { type = "void" } end
 
       -- personal roboport fix
       if t == "roboport-equipment" then
         prototype.burner = {
           type = "burner",
-          fuel_inventory_size = 1
+          fuel_inventory_size = 1,
         }
         prototype.power = adjust(prototype.charging_energy, prototype.charging_station_count)
         prototype.energy_source.input_flow_limit = "0W"
       end
       --space age fix
-      if t=="asteroid-collector" then prototype.energy_source = {type = "void"} end
+      if t == "asteroid-collector" then prototype.energy_source = { type = "void" } end
 
       -- long list of things so stuff doesn't break
-      if not t:find("equipment") and prototype.energy_source and prototype.energy_source.type == "electric" and prototype.energy_source.usage_priority and prototype.energy_source.usage_priority:find("input") then
+      if not t:find "equipment" and prototype.energy_source and prototype.energy_source.type == "electric" and prototype.energy_source.usage_priority and prototype.energy_source.usage_priority:find "input" then
 
         -- make everything burner :p
         burner(prototype)
-        
+
         -- inserter changes
         if t == "inserter" then
           -- energy bump

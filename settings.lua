@@ -1,4 +1,4 @@
-data:extend({
+data:extend {
   {
     type = "bool-setting",
     name = "inserter-leech",
@@ -15,5 +15,5 @@ data:extend({
     default_value = 1,
     minimum_value = 0,
     maximum_value = 100,
-  }
-})
+  },
+}
